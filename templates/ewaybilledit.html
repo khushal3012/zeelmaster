@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="page-header">
+            <h3>{{eway_data.clientname|title}} <small>[{{eway_data.mobileno}} -  {{eway_data.address}}]</small></h3>
+            <ol class="breadcrumb">
+              <li><a href="{% url 'master:home' %}">Home</a></li>
+              <li><a href="{% url 'master:user_login' %}">Eway bill recharge</a></li>
+              <li class="active">Edit</li>
+            </ol>
+        </div>
+        <div class="col-md-12">
+            <div class="panel panel-zeel col-md-6">
+                <div class="panel-heading" style="font-size: 2rem;">Details</div>
+                <div class="panel-body">
+                     <table id="eway-recharge-edit" class="table table-striped">
+                            <thead>
+                            </thead>
+                            <tbody id="eway-recharge-edit-body">
+                                <tr>
+                                    <th>Client id</th>
+                                    <td>{{eway_data.clientid}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Last Recharge</th>
+                                    <td>{{eway_data.original_balance}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Current Balance</th>
+                                    <td><b>{{eway_data.current_balance}}</b></td>
+                                </tr>
+                                <tr>
+                                    <th>Last Recharged on</th>
+                                    <td>{{eway_data.recharged_at|date:"Y-m-d"}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Subscription Months</th>
+                                    <td>{{eway_data.subscription_months}}</td>
+                                </tr>
+                                <tr>
+                                    <th>Expiry</th>
+                                    <td>{{eway_data.expires_at|date:"Y-m-d"}}</td>
+                                </tr>
+
+                            </tbody>
+                     </table>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="col-md-12 text-center">
+                    <label>Last recharged on: {{eway_data.recharged_at}}</label>
+                </div>
+                <hr>
+                <br>
+                <form class="col-md-12" id="eway-recharge-edit-form">
+                    <input type="hidden" class="form-control" id="clientid" value="{{eway_data.clientid}}" hidden>
+                  <div class="form-group col-md-12">
+                      <div class="col-md-4"><label for="originalbalance">Recharge</label></div>
+                      <div class="col-md-8"><input type="number" class="form-control" id="originalbalance"></div>
+                  </div>
+                  <div class="form-group col-md-12">
+                      <div class="col-md-4"><label for="months">Subscription months</label></div>
+                      <div class="col-md-8"><input type="number" class="form-control" id="months" value="{{eway_data.subscription_months}}"></div>
+                  </div>
+                  <div id="error-msg" class="col-md-12 alert alert-danger" hidden>
+
+                  </div>
+                  <div class="text-right" style="margin: 3rem 3rem 1rem 3rem;">
+                    <button type="submit" class="btn btn-primary">Update</button>
+                  </div>
+                </form>
+            </div>
+
+
+            <div class="col-md-6">
+                <hr>
+                </br>
+                <form class="col-md-12" id="eway-recharge-utlize-form">
+                    <input type="hidden" class="form-control" id="utilizeclientid" value="{{eway_data.clientid}}" hidden>
+                  <div class="form-group col-md-12">
+                      <div class="col-md-4"><label for="utilize">Utilize</label></div>
+                      <div class="col-md-8"><input type="number" class="form-control" id="utilize"></div>
+                  </div>
+                    <div id="error-msg-utilize" class="col-md-12 alert alert-danger" hidden>
+
+                  </div>
+                  <div class="text-right" style="margin: 3rem 3rem 3rem 3rem;">
+                    <button type="submit" class="btn btn-primary">Update</button>
+                  </div>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="page-header">
+            <h3>Recharge history</h3>
+            <div class="table-responsive">
+            <table id="eway-recharge" class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Last Recharged on</th>
+                        <th>Recharge</th>
+                        <th>Balance on Expiry</th>
+                        <th>Expiry</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody id="eway-recharge-body">
+                    {% for record in eway_history %}
+                    <tr>
+                        <td>{{record.recharged_at}}</td>
+                        <td>{{record.original_balance}}</td>
+                        <td>{{record.balance_on_expiry}}</td>
+                        <td>{{record.expires_at|date:"Y-m-d"}}</td>
+                        <td>{{record.note}}</td>
+                    </tr>
+                   {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </div>
+
+
+<div class="modal fade" id="eway-recharge-edit-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title" id="editModalCenterTitle">{{eway_data.clientname}} <small>[{{eway_data.clientid}}]</small></h4>
+      </div>
+      <div class="modal-body">
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" id="confirm-eway-recharge-edit">Update</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="eway-recharge-utilize-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title" id="utilizeModalCenterTitle">{{eway_data.clientname}} <small>[{{eway_data.clientid}}]</small></h4>
+      </div>
+      <div class="modal-body">
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" id="confirm-eway-recharge-utilize">Update</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra-js %}
+<script type="text/javascript">
+    $('#originalbalance').keyup(function(){
+        $("#error-msg").attr("hidden", true);
+        $("#error-msg").empty();
+    })
+    $('#months').keyup(function(){
+        $("#error-msg").attr("hidden", true);
+        $("#error-msg").empty();
+    })
+</script>
+{% endblock %}
