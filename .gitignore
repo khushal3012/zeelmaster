@@ -1,9 +1,0 @@
-zeelmaster/local_settings.py
-/.idea
-*.pyc
-__pycache__
-*.log
-db.*
-tempdb
-static/app/
-media
