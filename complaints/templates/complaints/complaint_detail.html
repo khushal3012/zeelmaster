@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3>Complaint Details #{{ complaint.id }}</h3>
+            <span class="badge bg-primary">{{ complaint.status }}</span>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">{{ complaint.title }}</h5>
+            <h6 class="text-muted">Associated Client: {{ complaint.client }}</h6>
+            <hr>
+            <p class="card-text"><strong>Description:</strong><br>{{ complaint.description }}</p>
+            <hr>
+            <p><strong>Priority:</strong> {{ complaint.priority }}</p>
+            <p><strong>Logged On:</strong> {{ complaint.created_at }}</p>
+            <a href="{% url 'complaints:complaint_edit' complaint.pk %}" class="btn btn-warning">Modify Ticket</a>
+            <a href="{% url 'complaints:complaint_list' %}" class="btn btn-secondary">Back to Registry</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
