@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {% extends "base.html" %}
 {% load static %}
 
@@ -53,4 +54,61 @@
         </table>
         </div>
     </div>
+=======
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="page-header">
+            <h2>Whatsapp bill recharges
+                <div class="create-recharge-btn">
+                    <a href="{% url 'master:whatsapp_Recharge_create' %}"><button type="button" class="btn btn-primary float-right"><strong>Create new recharge +</strong></button></a>
+                </div>
+            </h2>
+            <ol class="breadcrumb">
+              <li><a href="{% url 'master:home' %}">Home</a></li>
+              <li>Whatsapp bill recharge</li>
+            </ol>
+        </div>
+        <div class="row">
+            <div class="col-md-3"></div>
+            <div class="col-md-6"><input class="inline form-control" id="whatsapp-search-recharge" type="text" placeholder="Search.."></div>
+            <div class="col-md-3"></div>
+        </div>
+        </br>
+        <div class="table-responsive">
+        <table id="whatsapp-recharge" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Client id</th>
+                    <th>Client Name</th>
+                    <th>Current Balance</th>
+                    <th>Last Recharge</th>
+                    <th>Last Recharged On</th>
+                    <th>Expires On</th>
+                    <th>Subscription Months</th>
+                </tr>
+            </thead>
+            <tbody id="whatsapp-recharge-body">
+                {% for record in whatsapp_data %}
+                <tr>
+                    <td><a href="{% url 'master:whatsapp_Recharge_edit' clientid=record.clientid %}">{{record.clientid}}</a></td>
+                    <td>{{record.clientname|title}}</td>
+                    {% if record.current_balance < 50 %}
+                        <td class="danger"> {{record.current_balance}}</td>
+                    {% else %}
+                        <td class="success"> {{record.current_balance}}</td>
+                    {% endif %}
+                    <td>{{record.original_balance}}</td>
+                    <td>{{record.recharged_at|date:"Y-m-d"}}</td>
+                    <td>{{record.expires_at|date:"Y-m-d"}}</td>
+                    <td>{{record.subscription_months}}</td>
+                </tr>
+               {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+>>>>>>> 5503cbed14b8c3513ee573dbf086f4386d21a093
 {% endblock %}

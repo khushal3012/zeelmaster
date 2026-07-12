@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {% extends "base.html" %}
 {% load static %}
 
@@ -95,4 +96,103 @@
             </div>
         </div>
     </div>
+=======
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="page-header">
+            <h2>Party List
+                <div class="create-party-btn">
+
+                </div>
+            </h2>
+            <ol class="breadcrumb">
+              <li><a href="{% url 'master:home' %}">Home</a></li>
+              <li>Party List</li>
+            </ol>
+        </div>
+<!--        <input class="inline form-control" id="search-party" type="text" placeholder="Search..">-->
+<!--        </br>-->
+
+        <div class="row">
+            <div class="col-md-12" style="margin-bottom:2rem">
+                <form method="GET" id="searchform">
+                    <div class="col-md-3"></div>
+                     <div class="input-group col-md-6 col-sm-12">
+                      <input type="text" class="form-control" id="searchbox" name="q" value="{{ request.GET.q }}" placeholder="Search Here..." aria-describedby="basic-addon2">
+                      <span class="input-group-addon" type="submit" name="action">Search</span>
+                    </div>
+                    <div class="col-md-3"></div>
+                </form>
+            </div>
+
+            <div class="table-responsive col-md-12">
+                <table id="party" class="table table-striped">
+                    <thead>
+                        <tr>
+                            <td style="width:20rem">Client</td>
+                            <td>Mobile no</td>
+                            <td>Area</td>
+                            <td>City</td>
+                            <td>City code</td>
+                            <td>Area code</td>
+                            <td>Type code</td>
+                            <td>Number code</td>
+                            <td>Remarks</td>
+                            <td>Message for deactivate</td>
+                            <td>Notification</td>
+                            <td>Created on</td>
+                        </tr>
+                    </thead>
+                    <tbody id="party-body">
+                        {% for record in clients %}
+                        <tr>
+                            <td><a href="{% url 'master:party_edit' clientid=record.clientid %}">{{record.clientid}}</a>
+                                <p class="table-p">{{record.clientname|title}}</p>
+                                <p class="table-p" style="font-size: 12px;">{{record.address}}</p>
+                            </td>
+                            <td>{{record.mobileno}}</td>
+                            <td>{{record.area}}</td>
+                            <td>{{record.city}}</td>
+                            <td>{{record.citycode}}</td>
+                            <td>{{record.areacode}}</td>
+                            <td>{{record.typecode.type}}</td>
+                            <td>{{record.numbercode}}</td>
+                            <td>{{record.remarks}}</td>
+                            <td>{{record.messagefordeactivate}}</td>
+                            <td>{{record.notification}}</td>
+                            <td style="min-width:100px">{{record.createddate|date:"Y-m-d"}}</td>
+                        </tr>
+                       {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-right col-md-12">
+                {% if clients.has_other_pages %}
+                  <ul class="pagination">
+                    {% if clients.has_previous %}
+                      <li><a href="?page={{ clients.previous_page_number }}">&laquo;</a></li>
+                    {% else %}
+                      <li class="disabled"><span>&laquo;</span></li>
+                    {% endif %}
+                    {% for i in clients.paginator.page_range %}
+                      {% if clients.number == i %}
+                        <li class="active"><span>{{ i }} <span class="sr-only">(current)</span></span></li>
+                      {% else %}
+                        <li><a href="?page={{ i }}">{{ i }}</a></li>
+                      {% endif %}
+                    {% endfor %}
+                    {% if clients.has_next %}
+                      <li><a href="?page={{ clients.next_page_number }}">&raquo;</a></li>
+                    {% else %}
+                      <li class="disabled"><span>&raquo;</span></li>
+                    {% endif %}
+                  </ul>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+>>>>>>> 5503cbed14b8c3513ee573dbf086f4386d21a093
 {% endblock %}

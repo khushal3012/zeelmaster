@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 asgiref==3.2.3
 Babel==2.8.0
 certifi==2019.11.28
@@ -30,3 +31,37 @@ six==1.14.0
 sqlparse==0.3.1
 typing==3.7.4.1
 urllib3==1.25.8
+=======
+asgiref==3.2.3
+Babel==2.8.0
+certifi==2019.11.28
+chardet==3.0.4
+Django==3.0.4
+django-cors-headers==3.2.1
+django-debug-toolbar==2.2
+django-extensions==2.2.8
+django-filter==2.2.0
+django-mysql==3.3.0
+django-phonenumber-field==4.0.0
+django-rest-registration==0.5.4
+djangorestframework==3.11.0
+drf-extensions==0.6.0
+drf-nested-routers==0.91
+gunicorn==20.0.4
+idna==2.8
+Markdown==3.2.1
+mysqlclient==1.4.6
+Naked==0.1.31
+phonenumberslite==8.11.5
+#psycopg2-binary==2.8.4
+pycrypto==2.6.1
+python-dateutil==2.8.2
+pytz==2019.3
+PyYAML==5.3
+requests==2.22.0
+shellescape==3.8.1
+six==1.14.0
+sqlparse==0.3.1
+typing==3.7.4.1
+urllib3==1.25.8
+>>>>>>> 5503cbed14b8c3513ee573dbf086f4386d21a093
