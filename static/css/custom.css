@@ -1,0 +1,59 @@
+.breadcrumb {
+    padding: 3px 15px!important;
+    margin-bottom: 10px!important;
+}
+
+.panel-zeel{
+    box-shadow: 0px 0px 2px #b7b7b7;
+}
+.navbar-inverse .navbar-nav>li>a {
+    color: #ffffff;
+    border-color: rgba(0, 0, 0, .0001)!important;
+    border-radius: 0px!important;
+}
+
+@media (min-width: 768px) {
+    .navbar {
+        border-color: rgba(0, 0, 0, .0001)!important;
+        border-radius: 0px!important;
+    }
+}
+.page-header {
+    padding-bottom: 0px!important;
+    margin: 5px 0 20px!important;
+    border-bottom: 1px solid #eee;
+}
+
+.success-msg{
+    font-size: 2rem;
+    text-align: center;
+}
+
+.success-icon{
+    font-size: 5rem;
+    text-align: center;
+}
+
+.create-recharge-btn {
+    display: inline-block;
+    float: right;
+}
+
+@media only screen and (max-width: 600px) {
+  .create-recharge-btn {
+    display: contents;
+    float: right;
+  }
+}
+
+.select2-container .select2-selection--single {
+    height: 34px!important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 32px!important;
+}
+
+.table-p{
+    margin: 0 0 2px;
+}
